@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE UNCOUPLED — every car is a squad, uncoupling is the weapon</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #241428;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+  }
+  #wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 8px;
+  }
+  canvas {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: auto;
+    aspect-ratio: 16 / 9;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  #help {
+    color: #f5e9c9;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
+    padding: 0 12px;
+  }
+  #help b { color: #e8c34a; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="help">
+    <b>THE UNCOUPLED</b> · click crew, click a cyan tile to move, click a boarder in range to strike ·
+    <b>X</b> cut the last car · <b>R</b> reorder cars · <b>Enter</b> end turn · reach the station, keep the cargo
+  </div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).has('scene')) {
+    document.getElementById('help').style.display = 'none';
+  }
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
